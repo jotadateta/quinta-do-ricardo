@@ -1,0 +1,168 @@
+/* Quinta do Ricardo · paleta vinho + dourado (ui-ux-pro-max: winery) */
+:root {
+  --wine: #4a1424;
+  --wine-2: #7c2d12;
+  --bordeaux: #6b1d33;
+  --gold: #c9a24a;
+  --gold-text: #8a6514;
+  --cream: #f8f3ea;
+  --sand: #efe6d6;
+  --ink: #2b1118;
+  --muted: #5b4a4e;
+  --white: #fff;
+  --head: "Cinzel", Georgia, serif;
+  --body: "Josefin Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: var(--cream); }
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Navegação */
+.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: .8rem clamp(1rem, 4vw, 3rem); background: rgba(248,243,234,.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(74,20,36,.12); }
+.nav__brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; font: 700 1.05rem var(--head); letter-spacing: .06em; color: var(--wine); margin-right: auto; }
+.nav__mark { width: 28px; height: 28px; fill: none; stroke: var(--gold-text); stroke-width: 1.4; }
+.nav__links { display: flex; gap: clamp(.6rem, 2.5vw, 2rem); list-style: none; padding: 0; }
+.nav__links a, .nav__cart { text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 600; padding: .7rem .2rem; display: inline-flex; align-items: center; min-height: 44px; transition: color .2s var(--ease); }
+.nav__links a:hover, .nav__cart:hover { color: var(--gold-text); }
+.nav__cart { gap: .35rem; }
+.nav__cart svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+@media (max-width: 680px) {
+  .nav { flex-wrap: wrap; row-gap: 0; }
+  .nav nav { order: 3; width: 100%; }
+  .nav__links { justify-content: space-between; }
+}
+
+/* Hero */
+.hero { position: relative; min-height: min(86vh, 760px); display: grid; place-items: center; overflow: hidden; color: var(--white); text-align: center; }
+.hero picture, .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__img { object-fit: cover; object-position: 45% 60%; transform: scale(1.04); animation: slowzoom 18s var(--ease) forwards; }
+@keyframes slowzoom { to { transform: scale(1.12); } }
+.hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,17,24,.55) 0%, rgba(43,17,24,.35) 40%, rgba(43,17,24,.82) 100%); }
+.hero__text { position: relative; padding: 4rem 1.25rem; max-width: 760px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .28em; font-size: .78rem; font-weight: 600; color: var(--gold); }
+.eyebrow--dark { color: var(--gold-text); text-align: center; }
+.hero h1 { font: 700 clamp(2.6rem, 9vw, 5.6rem)/1.02 var(--head); letter-spacing: .04em; margin: .8rem 0 1rem; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hero__tag { font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 300; }
+.hero__tag em { font-style: normal; color: var(--gold); }
+.hero__claim { font: 500 .95rem var(--head); letter-spacing: .4em; text-transform: uppercase; margin: 1.6rem 0 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.hero__claim::before, .hero__claim::after { content: ""; width: 40px; height: 1px; background: var(--gold); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: .85rem 2rem; border: 1px solid var(--gold); color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: .2em; font-size: .82rem; font-weight: 600; transition: background-color .25s var(--ease), color .25s var(--ease); }
+.btn:hover { background: var(--gold); color: var(--wine); }
+
+/* Secções */
+.section { padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem); max-width: 1180px; margin: 0 auto; }
+.section--wine { max-width: none; background: radial-gradient(circle at 50% 0%, #5e1a2e 0%, var(--wine) 55%, #2e0b15 100%); color: var(--white); text-align: center; }
+.section__title { font: 700 clamp(1.9rem, 5vw, 3rem)/1.15 var(--head); text-align: center; color: var(--wine); margin: .6rem 0 1.2rem; }
+.section__title span { display: block; font-size: .55em; color: var(--gold-text); letter-spacing: .08em; margin-top: .3rem; }
+.section__title--light { color: var(--white); }
+.lead { max-width: 640px; margin: 0 auto 3rem; text-align: center; color: var(--muted); font-size: 1.1rem; }
+.lead--light { color: rgba(255,255,255,.82); }
+.note { margin-top: 3rem; color: var(--gold); font-weight: 600; letter-spacing: .04em; }
+
+/* Visita guiada */
+.tour { position: relative; border-radius: 4px; overflow: visible; box-shadow: 0 30px 60px -30px rgba(43,17,24,.45); }
+.tour img { border-radius: 4px; width: 100%; }
+.pin { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.pin::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 3px solid var(--white); box-shadow: 0 0 0 0 rgba(201,162,74,.7); animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 14px rgba(201,162,74,0); } 100% { box-shadow: 0 0 0 0 rgba(201,162,74,0); } }
+.tip { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, calc(-100% - 22px)); width: min(240px, 70vw); background: var(--white); color: var(--ink); padding: .8rem 1rem; border-radius: 4px; border-top: 3px solid var(--gold); box-shadow: 0 14px 30px rgba(43,17,24,.25); font-size: .92rem; line-height: 1.4; opacity: 0; visibility: hidden; transition: opacity .2s var(--ease); z-index: 5; pointer-events: none; }
+.tip b { display: block; font: 700 .9rem var(--head); color: var(--wine); margin-bottom: .2rem; letter-spacing: .04em; }
+.tip--left { transform: translate(-90%, calc(-100% - 22px)); }
+.pin:hover + .tip, .pin:focus-visible + .tip, .pin.is-open + .tip { opacity: 1; visibility: visible; }
+@media (max-width: 560px) { .tip { transform: translate(-50%, 26px); } .tip--left { transform: translate(-85%, 26px); } }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3.5rem; text-align: center; }
+@media (min-width: 720px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.fact { padding: 1.5rem 1rem; border-top: 1px solid rgba(74,20,36,.2); }
+.fact b { display: block; font: 700 2.4rem var(--head); color: var(--wine); }
+.fact span { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--muted); }
+
+/* Vinhos */
+.wines { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 1180px; margin: 0 auto; }
+.wine { background: rgba(255,255,255,.04); border: 1px solid rgba(201,162,74,.25); border-radius: 4px; padding: 2rem 1.5rem 1.6rem; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.wine:hover { border-color: rgba(201,162,74,.6); transform: translateY(-4px); }
+.wine__bottle { position: relative; width: 110px; margin: 0 auto 1.5rem; }
+.wine__bottle svg { width: 100%; height: auto; filter: drop-shadow(0 16px 18px rgba(0,0,0,.4)); }
+.glass { fill: var(--glass); stroke: rgba(255,255,255,.15); }
+.foil { fill: var(--gold); }
+.label { fill: var(--label); }
+.label__txt { font: 700 6.5px var(--head); fill: var(--wine); letter-spacing: .5px; }
+.stamp { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-14deg); white-space: nowrap; font: 700 1.05rem var(--head); text-transform: uppercase; letter-spacing: .08em; color: #c0392b; background: rgba(255,250,240,.92); border: 3px double #c0392b; padding: .15rem .55rem; border-radius: 3px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.wine__name { font: 700 1.3rem var(--head); color: var(--white); }
+.wine__type { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--gold); margin: .3rem 0 .8rem; }
+.wine__notes { color: rgba(255,255,255,.8); font-size: .98rem; min-height: 4.8em; }
+
+/* Pontuação */
+.score { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px dashed rgba(201,162,74,.4); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .4rem .8rem; text-align: left; }
+.score__label { grid-column: 1 / -1; text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; color: var(--gold); font-weight: 600; }
+.score input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; --p: 50%; }
+.score input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) var(--p), rgba(255,255,255,.18) var(--p)); }
+.score input::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.score input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--gold); }
+.score input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--white); border: 3px solid var(--gold); }
+.score input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 3px solid var(--gold); }
+.score__val { font: 700 1.7rem var(--head); color: var(--white); min-width: 3.6ch; text-align: right; font-variant-numeric: tabular-nums; }
+.score__val small { font-size: .55em; color: rgba(255,255,255,.6); }
+.score__verdict { grid-column: 1 / -1; font-style: italic; color: rgba(255,255,255,.85); min-height: 1.6em; }
+.wine.is-scored .score__label::after { content: " · gravada"; color: rgba(255,255,255,.6); }
+
+/* Loja */
+.shop { max-width: 720px; margin: 1.5rem auto 0; text-align: center; background: var(--white); border: 1px solid rgba(74,20,36,.12); padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; border-radius: 4px; box-shadow: 0 30px 60px -40px rgba(43,17,24,.5); }
+.shop__icon { width: 56px; height: 56px; fill: none; stroke: var(--gold-text); stroke-width: 1.6; stroke-linejoin: round; margin: 0 auto 1.2rem; }
+.shop h2 { font: 700 clamp(1.4rem, 4vw, 2rem)/1.25 var(--head); color: var(--wine); }
+.shop__where { font-size: 1.2rem; margin-top: 1rem; }
+.shop__where strong { color: var(--wine); }
+.shop__small { color: var(--muted); margin-top: .8rem; font-size: .95rem; }
+
+/* Rodapé */
+.footer { background: #2a0a13; color: rgba(255,255,255,.75); padding: 4rem clamp(1.25rem, 5vw, 3rem) 2rem; }
+.footer__grid { max-width: 1180px; margin: 0 auto; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.footer__brand { font: 700 1.4rem var(--head); color: var(--white); letter-spacing: .06em; margin-bottom: .5rem; }
+.footer h3 { font: 700 .85rem var(--head); color: var(--gold); text-transform: uppercase; letter-spacing: .2em; margin-bottom: .6rem; }
+.footer__legal { max-width: 1180px; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; text-align: center; }
+
+/* Revelar */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__img { animation: none; }
+  .pin::before { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Enólogo */
+.section--sand { max-width: none; background: var(--sand); }
+.winemaker { max-width: 1080px; margin: 0 auto; display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+@media (min-width: 820px) { .winemaker { grid-template-columns: 5fr 6fr; } }
+.winemaker__photo { position: relative; }
+.winemaker__photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--gold); border-radius: 4px; }
+.winemaker__photo img { position: relative; border-radius: 4px; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; box-shadow: 0 30px 60px -30px rgba(43,17,24,.5); }
+.winemaker__text p { color: var(--muted); margin-bottom: 1rem; max-width: 60ch; }
+.eyebrow--left, .section__title--left { text-align: left; }
+.creds { list-style: none; padding: 0; margin-top: 1.6rem; display: grid; gap: .8rem; }
+.creds li { padding-left: 1rem; border-left: 2px solid var(--gold); }
+.creds b { display: block; font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .16em; color: var(--wine); }
+
+/* Arquivo */
+.archive { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1rem; }
+.archive__item img { aspect-ratio: 4/5; object-fit: cover; object-position: center 25%; border-radius: 4px; transition: transform .4s var(--ease); }
+.archive__item picture { display: block; overflow: hidden; border-radius: 4px; }
+.archive__item:hover img { transform: scale(1.03); }
+.archive__item figcaption { margin-top: 1rem; color: var(--muted); font-size: .98rem; }
+.archive__item figcaption b { display: block; font: 700 1.15rem var(--head); color: var(--wine); margin-bottom: .3rem; }
+.archive__year { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: .3rem; }
+@media (max-width: 680px) { .nav__extra { display: none; } }
+
+/* Logótipo RM */
+.nav__mark { width: 38px; height: auto; stroke: none; }
+.hero__logo { width: clamp(110px, 18vw, 170px); height: auto; margin: 0 auto 1.2rem; filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
+.label__txt { font-size: 4.2px; letter-spacing: .3px; }
+.footer__logo { width: 90px; height: auto; margin-bottom: .8rem; }
